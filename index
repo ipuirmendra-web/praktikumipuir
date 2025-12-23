@@ -1,0 +1,234 @@
+import React, { useState } from 'react';
+import { 
+  BookOpen, 
+  Users, 
+  FileText, 
+  Monitor, 
+  PlayCircle, 
+  Download, 
+  Search, 
+  ChevronRight,
+  Gavel,
+  Landmark,
+  ShieldCheck,
+  BarChart3
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+
+  const subjects = [
+    { id: 1, title: 'E-Government', icon: <Monitor className="w-6 h-6" />, desc: 'Transformasi layanan publik berbasis digital.' },
+    { id: 2, title: 'Hukum Tata Negara', icon: <Gavel className="w-6 h-6" />, desc: 'Praktikum perancangan perundang-undangan.' },
+    { id: 3, title: 'Kepemimpinan Sektor Publik', icon: <Users className="w-6 h-6" />, desc: 'Simulasi pengambilan keputusan strategis.' },
+    { id: 4, title: 'Kebijakan Publik', icon: <BarChart3 className="w-6 h-6" />, desc: 'Analisis data untuk perumusan kebijakan.' }
+  ];
+
+  const modules = [
+    { title: 'Modul 01: Dasar Birokrasi', type: 'PDF', size: '2.4 MB', color: 'bg-blue-100 text-blue-600' },
+    { title: 'Video: Simulasi Sidang Parlemen', type: 'MP4', size: '150 MB', color: 'bg-red-100 text-red-600' },
+    { title: 'Dataset: Survei Kepuasan Masyarakat', type: 'XLSX', size: '1.2 MB', color: 'bg-green-100 text-green-600' },
+    { title: 'E-Book: Inovasi Desa Digital', type: 'EPUB', size: '5.8 MB', color: 'bg-purple-100 text-purple-600' }
+  ];
+
+  const studentReports = [
+    { name: 'Aditya Pratama', subject: 'E-Government', title: 'Analisis Aplikasi PeduliLindungi', rating: 4.8 },
+    { name: 'Siti Aminah', subject: 'Kebijakan Publik', title: 'Dampak BLT di Era Pandemi', rating: 4.9 },
+    { name: 'Rizky Fauzi', subject: 'Kepemimpinan', title: 'Kepemimpinan Transformasional Lurah', rating: 4.7 }
+  ];
+
+  const Navbar = () => (
+    <nav className="bg-indigo-900 text-white sticky top-0 z-50 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center gap-2">
+            <Landmark className="w-8 h-8 text-yellow-400" />
+            <span className="font-bold text-xl tracking-tight">GovLab Digital</span>
+          </div>
+          <div className="hidden md:flex space-x-8">
+            {['home', 'subjects', 'modules', 'reports'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`capitalize transition-colors duration-200 hover:text-yellow-400 ${activeTab === tab ? 'text-yellow-400 border-b-2 border-yellow-400' : 'text-gray-300'}`}
+              >
+                {tab === 'home' ? 'Tentang' : tab === 'subjects' ? 'Mata Kuliah' : tab === 'modules' ? 'Modul' : 'Laporan'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+
+  const Home = () => (
+    <div className="animate-in fade-in duration-500">
+      <header className="bg-indigo-800 text-white py-20 px-4 text-center rounded-b-[3rem] shadow-2xl">
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4">Praktikum Pemerintahan Abad 21</h1>
+        <p className="text-xl text-indigo-100 max-w-2xl mx-auto mb-8">
+          Mengintegrasikan teori ilmu pemerintahan dengan kecakapan digital untuk mencetak birokrat masa depan yang inovatif.
+        </p>
+        <button onClick={() => setActiveTab('subjects')} className="bg-yellow-500 hover:bg-yellow-400 text-indigo-900 font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+          Mulai Eksplorasi
+        </button>
+      </header>
+
+      <section className="py-16 max-w-7xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-indigo-900">Tentang Laboratorium Digital</h2>
+            <p className="text-gray-600 leading-relaxed text-lg">
+              Selamat datang di portal praktikum Program Studi Ilmu Pemerintahan. Di sini, mahasiswa tidak hanya belajar teori, 
+              tetapi langsung mempraktikkan simulasi tata kelola, analisis kebijakan berbasis data, hingga perancangan 
+              layanan publik digital.
+            </p>
+            <div className="flex gap-4">
+              <div className="p-4 bg-indigo-50 rounded-xl border border-indigo-100 text-center flex-1">
+                <span className="block text-3xl font-bold text-indigo-600">500+</span>
+                <span className="text-sm text-gray-500 uppercase">Mahasiswa Aktif</span>
+              </div>
+              <div className="p-4 bg-indigo-50 rounded-xl border border-indigo-100 text-center flex-1">
+                <span className="block text-3xl font-bold text-indigo-600">12</span>
+                <span className="text-sm text-gray-500 uppercase">Modul Digital</span>
+              </div>
+            </div>
+          </div>
+          <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" 
+              alt="Praktikum Mahasiswa" 
+              className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-indigo-900/40 flex items-center justify-center">
+              <PlayCircle className="w-16 h-16 text-white cursor-pointer hover:text-yellow-400 transition-colors" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  const Subjects = () => (
+    <div className="py-16 max-w-7xl mx-auto px-4 animate-in slide-in-from-bottom-4 duration-500">
+      <div className="flex justify-between items-end mb-12">
+        <div>
+          <h2 className="text-3xl font-bold text-gray-900">Mata Kuliah Praktikum</h2>
+          <p className="text-gray-500">Kurikulum berbasis kompetensi digital pemerintah.</p>
+        </div>
+        <div className="relative hidden sm:block">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <input type="text" placeholder="Cari Mata Kuliah..." className="pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+      </div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {subjects.map((s) => (
+          <div key={s.id} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mb-4">
+              {s.icon}
+            </div>
+            <h3 className="font-bold text-xl mb-2">{s.title}</h3>
+            <p className="text-gray-500 text-sm mb-4 leading-relaxed">{s.desc}</p>
+            <button className="text-indigo-600 font-semibold flex items-center gap-1 text-sm hover:gap-2 transition-all">
+              Lihat Ruang Praktikum <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const Modules = () => (
+    <div className="py-16 max-w-4xl mx-auto px-4 animate-in fade-in duration-500">
+      <h2 className="text-3xl font-bold text-gray-900 mb-2">Pusat Modul Praktikum</h2>
+      <p className="text-gray-500 mb-8">Unduh materi dan panduan praktikum mandiri.</p>
+      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        {modules.map((m, i) => (
+          <div key={i} className="flex items-center justify-between p-6 border-b last:border-b-0 hover:bg-gray-50 transition-colors">
+            <div className="flex items-center gap-4">
+              <div className={`p-3 rounded-xl ${m.color}`}>
+                <FileText className="w-6 h-6" />
+              </div>
+              <div>
+                <h4 className="font-bold text-gray-800">{m.title}</h4>
+                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">{m.type} • {m.size}</p>
+              </div>
+            </div>
+            <button className="p-2 text-gray-400 hover:text-indigo-600 transition-colors">
+              <Download className="w-6 h-6" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const Reports = () => (
+    <div className="py-16 max-w-7xl mx-auto px-4 animate-in fade-in duration-500">
+      <div className="text-center mb-16">
+        <h2 className="text-3xl font-bold text-gray-900">Showcase Laporan Mahasiswa</h2>
+        <p className="text-gray-500 mt-2">Karya terbaik mahasiswa dalam simulasi kebijakan dan riset pemerintahan.</p>
+      </div>
+      <div className="grid md:grid-cols-3 gap-8">
+        {studentReports.map((report, i) => (
+          <div key={i} className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all group">
+            <div className="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 p-6 flex items-end relative overflow-hidden">
+                <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs text-white">
+                    ⭐ {report.rating}
+                </div>
+                <h4 className="text-white font-bold text-lg leading-tight z-10 group-hover:scale-105 transition-transform">{report.title}</h4>
+                <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+            </div>
+            <div className="p-6">
+              <p className="text-indigo-600 text-xs font-bold uppercase mb-2 tracking-wider">{report.subject}</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">
+                    {report.name.charAt(0)}
+                </div>
+                <div>
+                  <p className="font-bold text-gray-800 text-sm">{report.name}</p>
+                  <p className="text-xs text-gray-400">Semester 5 • Reguler A</p>
+                </div>
+              </div>
+              <button className="w-full mt-6 py-2 border-2 border-indigo-50 text-indigo-600 font-bold rounded-xl hover:bg-indigo-600 hover:text-white transition-all">
+                Baca Laporan
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+      <Navbar />
+      <main>
+        {activeTab === 'home' && <Home />}
+        {activeTab === 'subjects' && <Subjects />}
+        {activeTab === 'modules' && <Modules />}
+        {activeTab === 'reports' && <Reports />}
+      </main>
+      <footer className="bg-gray-900 text-white py-12 px-4 mt-20">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <Landmark className="w-6 h-6 text-yellow-400" />
+              <span className="font-bold text-lg">GovLab Digital</span>
+            </div>
+            <p className="text-gray-400 text-sm">Program Studi Ilmu Pemerintahan<br/>Universitas Inovasi Mandiri</p>
+          </div>
+          <div className="flex gap-6 text-sm text-gray-400">
+            <a href="#" className="hover:text-white">Kebijakan Privasi</a>
+            <a href="#" className="hover:text-white">Bantuan</a>
+            <a href="#" className="hover:text-white">Kontak</a>
+          </div>
+          <div className="text-sm text-gray-500 italic">
+            "The best way to predict the future is to create it."
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
